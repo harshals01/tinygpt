@@ -52,6 +52,8 @@ All runs below used `--subset 50000` (`10,920,074` train tokens, `4,692,843` val
 | `baseline` | 6.85M | 5,000 | 2.2002 | 9.03 |
 | **`best_model` (RoPE + Muon + M)** | **17.26M** | **5,000** | **1.8975** | **6.67** |
 
+![AdamW vs Muon loss curves](results/loss_curves/adamw_vs_muon.png)
+
 For a fair LR-swept, matched-weight-decay, 3-seed comparison of Muon vs. AdamW:
 
 ```bash

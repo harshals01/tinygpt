@@ -1,0 +1,8 @@
+group,experiment,final_step,best_train_loss,best_val_loss,best_val_ppl,elapsed_sec
+rope_vs_learned,exp1_learned,2000,2.6734,2.6964,14.83,217.0
+rope_vs_learned,exp1_rope,2000,2.5204,2.5649,13.00,259.0
+adamw_vs_muon,exp2_adamw,2000,2.6734,2.6964,14.83,225.6
+adamw_vs_muon,exp2_muon,2000,2.3029,2.3396,10.38,270.1
+model_scaling,exp3_small,2000,2.9207,2.9512,19.13,140.9
+model_scaling,exp3_base,2000,2.6734,2.6964,14.83,226.5
+model_scaling,exp3_medium,2000,2.3668,2.4324,11.39,420.2
