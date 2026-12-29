@@ -22,6 +22,7 @@ All controlled experiments ran for `2,000` steps (`~32.8M` tokens seen, batch si
 | model_scaling | exp3_small | 3,361,920 | 2000 | 2.9207 | 2.9512 | 19.13 | 138.7 |
 | model_scaling | exp3_base | 6,846,464 | 2000 | 2.6734 | 2.6964 | 14.83 | 223.0 |
 | model_scaling | exp3_medium | 17,354,496 | 2000 | 2.3668 | 2.4324 | 11.39 | 417.0 |
+| combined | **best_model (RoPE + Muon + M)** | **17,256,192** | **5000** | **1.7879** | **1.8975** | **6.67** | **1510.6** |
 
 ## 3. Observations
 
@@ -40,8 +41,18 @@ All controlled experiments ran for `2,000` steps (`~32.8M` tokens seen, batch si
     - `TinyGPT-M` (17.35M): **2.4324 loss / 11.39 PPL** in `417.0s` (-0.2640 loss)
   - Notably, **6.85M + Muon (`2.3396` loss in `266.7s`) outperformed 17.35M + AdamW (`2.4324` loss in `417.0s`)** — demonstrating that optimizer choice can rival a 2.5x parameter increase at small scale.
 
+- **Combined Best Model (`best_model`: RoPE + Muon + Medium, 17.26M):**
+  - Reached **1.8975 val loss (6.67 PPL)** at step 4,500 (independent `evaluate.py`: `1.9150` loss / `6.79` PPL), improving on the 5,000-step baseline (`2.2002` / `9.03` PPL) by **-0.3027 loss (-2.36 PPL)**.
+  - Even at **step 2,000**, `best_model` achieved **2.0959 val loss (8.13 PPL)**, beating the entire 5,000-step baseline in 40% of the steps.
+  - Throughput averaged **~56.7k tok/s** on Tesla T4 (~25.2 min total). Slight train/val gap (`1.7879` vs `1.8975`, gap `0.11`) indicates the 50k subset is beginning to saturate—training on the full TinyStories dataset is the clearest next lever.
+
 ## 4. Qualitative Sample Generations
-*Paste additional Phase 3 outputs from `python evaluation/evaluate.py --checkpoint <path>` here if desired. Baseline (5k steps) samples confirmed coherent grammar, dialogue formatting, and TinyStories narrative style, with minor entity drift and repetition.*
+
+Selected outputs from `best_model` (step 4,500, `17,256,192` params, `val_loss=1.9150`, `PPL=6.79`):
+
+- **Prompt 1:** *Once upon a time, there was a little cat* → Coherent multi-paragraph story about Mittens the cat and Lily, dialogue, apology, and resolution. Minor self-reference artifact (*"Mittens forgave Mittens"*).
+- **Prompt 2:** *One sunny morning, Lily found a shiny key* → Stays on-topic with clear narrative arc (finds key → struggles → asks mom → praise), slight phrasing repetition (*"clever and clever"*).
+- **Prompt 3:** *The tiny robot wanted to learn how to* → Complete, grammatical short story (*"wanted to learn how to play"*), minor entity self-reference (*"The robot and the robot"*).
 
 ## 5. Limitations & Future Work
 - Single-seed runs initially; multi-seed sweeps recommended for final significance.
