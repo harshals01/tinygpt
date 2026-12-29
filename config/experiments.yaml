@@ -64,3 +64,23 @@ experiments:
       grad_accum_steps: 2
       checkpoint_dir: "checkpoints/exp3_medium"
       log_dir: "results/logs/exp3_medium"
+
+  # Combined Best Model: RoPE + Muon + Medium (17.3M)
+  best_model:
+    model:
+      n_layers: 8
+      n_heads: 8
+      d_model: 384
+      d_ff: 1536
+      pos_encoding: "rope"
+    training:
+      optimizer: "muon"
+      learning_rate: 2.0e-2
+      batch_size: 32
+      grad_accum_steps: 2
+      max_steps: 5000
+      warmup_steps: 200
+      eval_interval: 250
+      save_interval: 1000
+      checkpoint_dir: "checkpoints/best_model"
+      log_dir: "results/logs/best_model"
