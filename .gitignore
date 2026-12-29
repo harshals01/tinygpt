@@ -1,0 +1,23 @@
+# Ignored project spec
+gpt.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Large artifacts / generated data
+data/processed/
+checkpoints/
+results/logs/
+*.bin
+*.pt
+*.pth
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
