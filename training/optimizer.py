@@ -39,6 +39,7 @@ class MuonWithAdamW(torch.optim.Optimizer):
         betas: Tuple[float, float] = (0.9, 0.95),
     ) -> None:
         self.muon_opt = torch.optim.SGD(muon_params, lr=lr, momentum=momentum, nesterov=True) if muon_params else None
+        self.muon_weight_decay = weight_decay
         adam_groups = [
             {"params": adamw_decay_params, "weight_decay": weight_decay},
             {"params": adamw_nodecay_params, "weight_decay": 0.0},
@@ -66,6 +67,9 @@ class MuonWithAdamW(torch.optim.Optimizer):
                     update = g.add(buf, alpha=mu) if group.get("nesterov", True) else buf
                     update = _zeropower_via_newtonschulz5(update)
                     scale = max(1.0, update.size(0) / update.size(1)) ** 0.5
+                    # Decoupled weight decay to match AdamW on 2D matrix weights
+                    if self.muon_weight_decay > 0:
+                        p.mul_(1.0 - lr * self.muon_weight_decay)
                     p.add_(update, alpha=-lr * scale)
 
         # Keep AdamW learning rate scaled relative to Muon LR

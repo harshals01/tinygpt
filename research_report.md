@@ -10,19 +10,21 @@
 
 ## 2. Results Summary
 
-All controlled experiments ran for `2,000` steps (`~32.8M` tokens seen, batch size `64`, context length `256`) on the TinyStories `50k` subset (`10,920,074` train tokens, `4,692,843` val tokens).
+All runs below used the **TinyStories 50k subset** (`--subset 50000`: `10,920,074` train tokens, `4,692,843` val tokens) rather than `config/baseline.yaml`'s default `train_subset_size: null` (full split).
+
+> **Note on shared baseline:** `exp1_learned`, `exp2_adamw`, and `exp3_base` share the **exact same configuration** (6.85M params, learned positional embeddings, AdamW `lr=3e-4`, `seed=42`) and therefore represent **one baseline**, reported once below to avoid double-counting.
 
 | Group | Experiment | Params | Final Step | Best Train Loss | Best Val Loss | Best Val PPL | Elapsed (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| baseline (5k) | baseline | 6,846,464 | 5000 | 2.1531 | 2.2002 | 9.03 | 553.2 |
-| rope_vs_learned | exp1_learned | 6,846,464 | 2000 | 2.6734 | 2.6964 | 14.83 | 213.4 |
-| rope_vs_learned | exp1_rope | 6,780,928 | 2000 | 2.5204 | 2.5649 | 13.00 | 254.9 |
-| adamw_vs_muon | exp2_adamw | 6,846,464 | 2000 | 2.6734 | 2.6964 | 14.83 | 222.1 |
-| adamw_vs_muon | exp2_muon | 6,846,464 | 2000 | 2.3029 | 2.3396 | 10.38 | 266.7 |
-| model_scaling | exp3_small | 3,361,920 | 2000 | 2.9207 | 2.9512 | 19.13 | 138.7 |
-| model_scaling | exp3_base | 6,846,464 | 2000 | 2.6734 | 2.6964 | 14.83 | 223.0 |
-| model_scaling | exp3_medium | 17,354,496 | 2000 | 2.3668 | 2.4324 | 11.39 | 417.0 |
-| combined | **best_model (RoPE + Muon + M)** | **17,256,192** | **5000** | **1.7879** | **1.8975** | **6.67** | **1510.6** |
+| shared baseline (2k) | `exp1_learned` / `exp2_adamw` / `exp3_base` | 6,846,464 | 2000 | 2.6734 | 2.6964 | 14.83 | 213–223 |
+| baseline (5k) | `baseline` | 6,846,464 | 5000 | 2.1531 | 2.2002 | 9.03 | 553.2 |
+| rope_vs_learned | `exp1_rope` | 6,780,928 | 2000 | 2.5204 | 2.5649 | 13.00 | 254.9 |
+| adamw_vs_muon | `exp2_muon` *(initial un-tuned)* | 6,846,464 | 2000 | 2.3029 | 2.3396 | 10.38 | 266.7 |
+| model_scaling | `exp3_small` | 3,361,920 | 2000 | 2.9207 | 2.9512 | 19.13 | 138.7 |
+| model_scaling | `exp3_medium` | 17,354,496 | 2000 | 2.3668 | 2.4324 | 11.39 | 417.0 |
+| combined | **`best_model` (RoPE + Muon + M)** | **17,256,192** | **5000** | **1.7879** | **1.8975** | **6.67** | **1510.6** |
+
+> **Caveat on initial Muon vs. AdamW:** The initial 2k-step comparison used a single LR per optimizer (`AdamW=3e-4`, `Muon=2e-2`), and Muon's 2D weights originally lacked decoupled weight decay. Both issues are now fixed in `training/optimizer.py` and `experiments/fair_muon_vs_adamw.py` (3-LR sweep + matched weight decay + 3 seeds).
 
 ## 3. Observations
 

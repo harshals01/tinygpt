@@ -87,6 +87,11 @@ def main() -> None:
     parser.add_argument("--experiments", type=str, default="config/experiments.yaml")
     parser.add_argument("--experiment", type=str, default=None)
     parser.add_argument("--max_steps", type=int, default=None, help="Override max_steps from config.")
+    parser.add_argument("--seed", type=int, default=None, help="Override random seed.")
+    parser.add_argument("--lr", type=float, default=None, help="Override learning_rate (sets min_lr = lr/10).")
+    parser.add_argument("--weight_decay", type=float, default=None, help="Override weight_decay.")
+    parser.add_argument("--log_dir", type=str, default=None, help="Override log_dir.")
+    parser.add_argument("--checkpoint_dir", type=str, default=None, help="Override checkpoint_dir.")
     args = parser.parse_args()
 
     cfg = load_config(args.config, args.experiments, args.experiment)
@@ -95,6 +100,17 @@ def main() -> None:
     d_cfg = cfg["data"]
     if args.max_steps is not None:
         t_cfg["max_steps"] = args.max_steps
+    if args.seed is not None:
+        cfg["seed"] = args.seed
+    if args.lr is not None:
+        t_cfg["learning_rate"] = args.lr
+        t_cfg["min_lr"] = args.lr * 0.1
+    if args.weight_decay is not None:
+        t_cfg["weight_decay"] = args.weight_decay
+    if args.log_dir is not None:
+        t_cfg["log_dir"] = args.log_dir
+    if args.checkpoint_dir is not None:
+        t_cfg["checkpoint_dir"] = args.checkpoint_dir
 
     torch.manual_seed(cfg["seed"])
     np.random.seed(cfg["seed"])
