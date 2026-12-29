@@ -1,0 +1,13 @@
+stage,optimizer,lr,weight_decay,seed,best_val_loss,best_val_ppl
+sweep,exp2_adamw,0.0003,0.1,42,2.6964,14.83
+sweep,exp2_adamw,0.001,0.1,42,2.2255,9.26
+sweep,exp2_adamw,0.003,0.1,42,2.0887,8.07
+sweep,exp2_muon,0.01,0.1,42,2.2547,9.53
+sweep,exp2_muon,0.02,0.1,42,2.2649,9.63
+sweep,exp2_muon,0.04,0.1,42,2.2885,9.86
+multiseed,exp2_adamw,0.003,0.1,42,2.0887,8.07
+multiseed,exp2_adamw,0.003,0.1,1337,2.0842,8.04
+multiseed,exp2_adamw,0.003,0.1,2025,2.0790,8.00
+multiseed,exp2_muon,0.01,0.1,42,2.2547,9.53
+multiseed,exp2_muon,0.01,0.1,1337,2.2594,9.58
+multiseed,exp2_muon,0.01,0.1,2025,2.2414,9.41
