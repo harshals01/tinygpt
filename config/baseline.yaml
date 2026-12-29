@@ -1,0 +1,45 @@
+# TinyGPT Baseline Configuration (Kaggle T4 16GB ready)
+
+seed: 42
+
+data:
+  dataset_name: "roneneldan/TinyStories"
+  train_subset_size: null      # null = full train split; set e.g. 50000 for fast debug runs
+  val_split_ratio: 0.05
+  vocab_size: 8000
+  context_length: 256
+  special_tokens:
+    - "<|endoftext|>"
+    - "<|pad|>"
+    - "<|unk|>"
+  output_dir: "data/processed"
+
+model:
+  vocab_size: 8000
+  context_length: 256
+  n_layers: 6
+  n_heads: 8
+  d_model: 256
+  d_ff: 1024
+  dropout: 0.1
+  pos_encoding: "learned"      # "learned" or "rope"
+  tie_weights: true
+
+training:
+  optimizer: "adamw"           # "adamw" or "muon"
+  learning_rate: 3.0e-4
+  min_lr: 3.0e-5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  batch_size: 64               # comfortable on Kaggle T4 (16GB VRAM) with fp16
+  grad_accum_steps: 1
+  max_steps: 5000
+  warmup_steps: 200
+  grad_clip: 1.0
+  mixed_precision: "fp16"      # "fp16", "bf16", or "no"
+  eval_interval: 250
+  eval_iters: 50
+  log_interval: 50
+  save_interval: 1000
+  checkpoint_dir: "checkpoints/baseline"
+  log_dir: "results/logs/baseline"

@@ -1,0 +1,66 @@
+# TinyGPT Controlled Experiment Overrides
+# Each entry overrides fields from config/baseline.yaml.
+
+experiments:
+  # Experiment 1: Learned Positional Embeddings vs. RoPE
+  exp1_learned:
+    model:
+      pos_encoding: "learned"
+    training:
+      checkpoint_dir: "checkpoints/exp1_learned"
+      log_dir: "results/logs/exp1_learned"
+
+  exp1_rope:
+    model:
+      pos_encoding: "rope"
+    training:
+      checkpoint_dir: "checkpoints/exp1_rope"
+      log_dir: "results/logs/exp1_rope"
+
+  # Experiment 2: AdamW vs. Muon
+  exp2_adamw:
+    training:
+      optimizer: "adamw"
+      learning_rate: 3.0e-4
+      checkpoint_dir: "checkpoints/exp2_adamw"
+      log_dir: "results/logs/exp2_adamw"
+
+  exp2_muon:
+    training:
+      optimizer: "muon"
+      learning_rate: 2.0e-2
+      checkpoint_dir: "checkpoints/exp2_muon"
+      log_dir: "results/logs/exp2_muon"
+
+  # Experiment 3: Model Scaling
+  exp3_small:
+    model:
+      n_layers: 4
+      n_heads: 6
+      d_model: 192
+      d_ff: 768
+    training:
+      checkpoint_dir: "checkpoints/exp3_small"
+      log_dir: "results/logs/exp3_small"
+
+  exp3_base:
+    model:
+      n_layers: 6
+      n_heads: 8
+      d_model: 256
+      d_ff: 1024
+    training:
+      checkpoint_dir: "checkpoints/exp3_base"
+      log_dir: "results/logs/exp3_base"
+
+  exp3_medium:
+    model:
+      n_layers: 8
+      n_heads: 8
+      d_model: 384
+      d_ff: 1536
+    training:
+      batch_size: 32
+      grad_accum_steps: 2
+      checkpoint_dir: "checkpoints/exp3_medium"
+      log_dir: "results/logs/exp3_medium"
